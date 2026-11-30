@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meus Links | Sistema Profissional</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 🔐 Tela de Login -->
+    <div id="login-screen">
+        <div class="login-card">
+            <h1>🔗 Meus Links</h1>
+            <p>Faça login para acessar seu espaço</p>
+            <form id="login-form">
+                <input type="email" id="email" placeholder="seuemail@exemplo.com" required>
+                <button type="submit" class="btn-primary">Entrar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 📋 Tela Principal -->
+    <div id="main-screen">
+        <header>
+            <div class="container">
+                <h1>🔗 Meus Links</h1>
+                <button id="logout-btn" class="btn-secondary">Sair</button>
+            </div>
+        </header>
+
+        <main class="container">
+            <!-- ➕ Formulário Adicionar Link -->
+            <section class="form-section">
+                <h2>Adicionar Novo Link ✨</h2>
+                <form id="link-form">
+                    <div class="form-group">
+                        <label for="titulo">📌 Título</label>
+                        <input type="text" id="titulo" placeholder="Nome do link" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="url">🌐 URL</label>
+                        <input type="url" id="url" placeholder="https://exemplo.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="descricao">📝 Descrição</label>
+                        <textarea id="descricao" placeholder="Uma breve descrição..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">💾 Salvar Link</button>
+                </form>
+            </section>
+
+            <!-- 📋 Lista de Links -->
+            <section class="list-section">
+                <h2>🔗 Meus Links</h2>
+                <div id="links-container">
+                    <p class="empty-message">Nenhum link cadastrado ainda. Adicione o primeiro acima! ✨</p>
+                </div>
+            </section>
+
+            <!-- 📅 Data e Hora -->
+            <section class="datetime-section">
+                <h2>📅 Hoje é</h2>
+                <div class="datetime-card">
+                    <p id="data-atual" class="data-texto"></p>
+                    <p id="hora-atual" class="hora-texto"></p>
+                </div>
+            </section>
+
+            <!-- 🎮 Jogo da Memória -->
+            <section class="game-section">
+                <h2>🎮 Jogo da Memória</h2>
+                <p class="game-intro">Encontre os pares iguais! 🧠✨</p>
+                <button id="start-game" class="btn-primary">Iniciar Jogo</button>
+                <div id="game-board" class="game-board"></div>
+                <p id="game-message" class="game-message"></p>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

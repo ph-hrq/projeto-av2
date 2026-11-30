@@ -1,0 +1,151 @@
+// ==========================================
+// 🔐 LOGIN
+// ==========================================
+
+function showLoginScreen() {
+    document.getElementById('login-screen').style.display = 'flex';
+    document.getElementById('main-screen').style.display = 'none';
+}
+
+function showMainScreen() {
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('main-screen').style.display = 'block';
+    window.scrollTo(0, 0);
+}
+
+function checkLogin() {
+    const userEmail = localStorage.getItem('userEmail');
+    if (userEmail) {
+        showMainScreen();
+    } else {
+        showLoginScreen();
+    }
+}
+
+document.getElementById('login-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const email = document.getElementById('email').value;
+    if (email) {
+        localStorage.setItem('userEmail', email);
+        showMainScreen();
+        document.getElementById('email').value = '';
+    }
+});
+
+document.getElementById('logout-btn').addEventListener('click', function() {
+    localStorage.removeItem('userEmail');
+    showLoginScreen();
+});
+
+// ==========================================
+// 🔗 GERENCIAR LINKS
+// ==========================================
+
+let links = [];
+let editId = null;
+
+function loadLinks() {
+    const saved = localStorage.getItem('meusLinks');
+    if (saved) {
+        links = JSON.parse(saved);
+    }
+    renderLinks();
+}
+
+function renderLinks() {
+    const container = document.getElementById('links-container');
+    
+    if (links.length === 0) {
+        container.innerHTML = '<p class="empty-message">Nenhum link cadastrado ainda. Adicione o primeiro acima! ✨</p>';
+        return;
+    }
+    
+    container.innerHTML = '';
+    links.forEach((link, index) => {
+        container.innerHTML += `
+            <div class="link-card">
+                <h3>${link.titulo}</h3>
+                <a href="${link.url}" target="_blank">${link.url}</a>
+                <p>${link.descricao}</p>
+                <div class="btn-group">
+                    <button class="btn-edit" onclick="editLink(${index})">✏️ Editar</button>
+                    <button class="btn-delete" onclick="deleteLink(${index})">🗑️ Apagar</button>
+                </div>
+            </div>
+        `;
+    });
+}
+
+document.getElementById('link-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const titulo = document.getElementById('titulo').value;
+    const url = document.getElementById('url').value;
+    const descricao = document.getElementById('descricao').value;
+    
+    if (editId !== null) {
+        links[editId] = { titulo, url, descricao };
+        editId = null;
+    } else {
+        links.unshift({ titulo, url, descricao });
+    }
+    
+    localStorage.setItem('meusLinks', JSON.stringify(links));
+    
+    document.getElementById('titulo').value = '';
+    document.getElementById('url').value = '';
+    document.getElementById('descricao').value = '';
+    
+    renderLinks();
+});
+
+function editLink(index) {
+    const link = links[index];
+    document.getElementById('titulo').value = link.titulo;
+    document.getElementById('url').value = link.url;
+    document.getElementById('descricao').value = link.descricao;
+    editId = index;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function deleteLink(index) {
+    if (confirm('Tem certeza que deseja apagar este link?')) {
+        links.splice(index, 1);
+        localStorage.setItem('meusLinks', JSON.stringify(links));
+        renderLinks();
+    }
+}
+
+// ==========================================
+// 📅 DATA E HORA
+// ==========================================
+
+function atualizarDataHora() {
+    const agora = new Date();
+    
+    const opcoesData = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    const dataFormatada = agora.toLocaleDateString('pt-BR', opcoesData);
+    
+    const horas = String(agora.getHours()).padStart(2, '0');
+    const minutos = String(agora.getMinutes()).padStart(2, '0');
+    const segundos = String(agora.getSeconds()).padStart(2, '0');
+    const horaFormatada = `${horas}:${minutos}:${segundos}`;
+    
+    const elementoData = document.getElementById('data-atual');
+    const elementoHora = document.getElementById('hora-atual');
+    
+    if (elementoData) elementoData.textContent = dataFormatada;
+    if (elementoHora) elementoHora.textContent = horaFormatada;
+}
+
+atualizarDataHora();
+setInterval(atualizarDataHora, 1000);
+
+// ==========================================
+// 🎮 JOGO DA MEMÓRIA
+// ==========================================
+
+const emojis = ['🐱', '🐶', '🐭', '🐹', '🐰', '🦊'];
+let cartas = [];
+let cartaVirada = null;
+let
