@@ -73,4 +73,33 @@ const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`🚀 Servidor rodando na porta ${PORT}`);
 });
+// ✅ Salvar link
+app.post('/salvar-link', async (req, res) => {
+  try {
+    const { titulo, url } = req.body;
+    const { data, error } = await supabase
+      .from('links')
+      .insert([{ titulo, url }])
+      .select();
+    
+    if (error) throw error;
+    res.json({ sucesso: true, dados: data });
+  } catch (err) {
+    res.status(500).json({ erro: err.message });
+  }
+});
 
+// ✅ Buscar todos os links salvos
+app.get('/links-salvos', async (req, res) => {
+  try {
+    const { data, error } = await supabase
+      .from('links')
+      .select('*')
+      .order('id', { ascending: false });
+    
+    if (error) throw error;
+    res.json(data);
+  } catch (err) {
+    res.status(500).json({ erro: err.message });
+  }
+});
