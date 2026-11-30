@@ -142,11 +142,71 @@ function atualizarDataHora() {
 atualizarDataHora();
 setInterval(atualizarDataHora, 1000);
 
-// ==========================================
-// 🎮 JOGO DA MEMÓRIA
-// ==========================================
+function iniciarJogo() {
+  const emojis = ['🐱', '🐶', '🐰', '🦊', '🐻', '🐼', '🦁', '🐯'];
+  const pares = [...emojis, ...emojis];
+  pares.sort(() => Math.random() - 0.5);
 
-const emojis = ['🐱', '🐶', '🐭', '🐹', '🐰', '🦊'];
-let cartas = [];
-let cartaVirada = null;
-let
+  const tabuleiro = document.getElementById('game-board');
+  tabuleiro.innerHTML = '';
+  
+  let primeiraCarta = null;
+  let segundaCarta = null;
+  let bloqueado = false;
+  let paresEncontrados = 0;
+
+  pares.forEach((emoji, indice) => {
+    const carta = document.createElement('div');
+    carta.classList.add('carta');
+    carta.dataset.emoji = emoji;
+    carta.innerHTML = '❓';
+    
+    carta.addEventListener('click', () => virarCarta(carta));
+    tabuleiro.appendChild(carta);
+  });
+
+  function virarCarta(carta) {
+    if (bloqueado || carta === primeiraCarta || carta.classList.contains('virada')) return;
+    
+    carta.innerHTML = carta.dataset.emoji;
+    carta.classList.add('virada');
+
+    if (!primeiraCarta) {
+      primeiraCarta = carta;
+      return;
+    }
+
+    segundaCarta = carta;
+    bloqueado = true;
+
+    verificarPar();
+  }
+
+  function verificarPar() {
+    if (primeiraCarta.dataset.emoji === segundaCarta.dataset.emoji) {
+      paresEncontrados++;
+      resetarCartas();
+      
+      if (paresEncontrados === emojis.length) {
+        document.getElementById('game-message').textContent = '🎉 Parabéns! Você encontrou todos os pares!';
+      }
+    } else {
+      setTimeout(() => {
+        primeiraCarta.innerHTML = '❓';
+        segundaCarta.innerHTML = '❓';
+        primeiraCarta.classList.remove('virada');
+        segundaCarta.classList.remove('virada');
+        resetarCartas();
+      }, 1000);
+    }
+  }
+
+  function resetarCartas() {
+    [primeiraCarta, segundaCarta].forEach(c => c?.classList?.remove('virada'));
+    primeiraCarta = null;
+    segundaCarta = null;
+    bloqueado = false;
+  }
+
+  document.getElementById('game-message').textContent = '🎯 Encontre os pares iguais!';
+}

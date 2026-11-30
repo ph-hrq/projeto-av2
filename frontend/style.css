@@ -365,3 +365,39 @@ h2 {
         font-size: 1.5rem;
     }
 }
+.game-board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  max-width: 400px;
+  margin: 20px auto;
+}
+
+.carta {
+  background: #6366f1;
+  color: white;
+  font-size: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 80px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.carta:hover {
+  transform: scale(1.05);
+}
+
+.carta.virada {
+  background: #10b981;
+}
+
+.game-message {
+  text-align: center;
+  font-size: 1.2rem;
+  color: #4f46e5;
+  margin-top: 20px;
+  font-weight: bold;
+}
