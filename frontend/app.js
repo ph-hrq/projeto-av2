@@ -1,6 +1,7 @@
 // ==========================================
 // 🔐 LOGIN
 // ==========================================
+const API_URL = "https://projeto-av2-3cia.vercel.app";
 
 function showLoginScreen() {
     document.getElementById('login-screen').style.display = 'flex';
