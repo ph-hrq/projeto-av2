@@ -240,7 +240,6 @@ app.get('/links-salvos', async (req, res) => {
     res.status(500).json({ erro: err.message });
   }
 });
-const API_URL = "https://projeto-av2-3cia.vercel.app";
 
 // ✅ Salvar link
 async function salvarLink(titulo, url) {
