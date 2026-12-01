@@ -12,6 +12,7 @@ function showMainScreen() {
     document.getElementById('login-screen').style.display = 'none';
     document.getElementById('main-screen').style.display = 'block';
     window.scrollTo(0, 0);
+    loadLinks(); // ✅ Carrega os links DO USUÁRIO atual
 }
 
 function checkLogin() {
@@ -35,19 +36,40 @@ document.getElementById('login-form').addEventListener('submit', function(e) {
 
 document.getElementById('logout-btn').addEventListener('click', function() {
     localStorage.removeItem('userEmail');
+    links = []; // ✅ Limpa a lista ao sair
     showLoginScreen();
 });
 
 // ==========================================
-// 🔗 GERENCIAR LINKS — localStorage (funciona no Live Server!)
+// 🔗 GERENCIAR LINKS — SEPARADO POR USUÁRIO
 // ==========================================
 let links = [];
 let editId = null;
 
+// ✅ SALVA: usa o email para criar uma chave única por usuário
+function salvarLinksLocal() {
+    const userEmail = localStorage.getItem('userEmail');
+    if (!userEmail) return;
+    
+    const chave = 'meusLinks_' + userEmail;
+    localStorage.setItem(chave, JSON.stringify(links));
+}
+
+// ✅ CARREGA: carrega SOMENTE os links do email logado
 function loadLinks() {
-    const saved = localStorage.getItem('meusLinks');
+    const userEmail = localStorage.getItem('userEmail');
+    if (!userEmail) {
+        links = [];
+        renderLinks();
+        return;
+    }
+    
+    const chave = 'meusLinks_' + userEmail;
+    const saved = localStorage.getItem(chave);
     if (saved) {
         links = JSON.parse(saved);
+    } else {
+        links = []; // Email novo = lista vazia
     }
     renderLinks();
 }
@@ -90,7 +112,7 @@ document.getElementById('link-form').addEventListener('submit', function(e) {
         links.unshift({ titulo, url, descricao });
     }
     
-    localStorage.setItem('meusLinks', JSON.stringify(links));
+    salvarLinksLocal(); // ✅ Salva no email correto!
     
     document.getElementById('titulo').value = '';
     document.getElementById('url').value = '';
@@ -114,7 +136,7 @@ function editLink(index) {
 function deleteLink(index) {
     if (confirm('Tem certeza que deseja apagar este link?')) {
         links.splice(index, 1);
-        localStorage.setItem('meusLinks', JSON.stringify(links));
+        salvarLinksLocal(); // ✅ Atualiza a lista do usuário
         renderLinks();
     }
 }
@@ -239,5 +261,4 @@ async function salvarLinkNoBanco(titulo, url, descricao) {
 // 🚀 INICIALIZAÇÃO
 // ==========================================
 checkLogin();
-loadLinks();
 iniciarJogo();
