@@ -240,3 +240,67 @@ app.get('/links-salvos', async (req, res) => {
     res.status(500).json({ erro: err.message });
   }
 });
+const API_URL = "https://projeto-av2-3cia.vercel.app";
+
+// ✅ Salvar link
+async function salvarLink(titulo, url) {
+  try {
+    const resposta = await fetch(`${API_URL}/salvar-link`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ titulo, url })
+    });
+    const resultado = await resposta.json();
+    
+    if (resultado.sucesso) {
+      alert("✅ Link salvo com sucesso!");
+      await carregarLinks();
+    }
+  } catch (erro) {
+    alert("❌ Erro ao salvar: " + erro.message);
+  }
+}
+
+// ✅ Carregar e MOSTRAR os links na tela
+async function carregarLinks() {
+  try {
+    const resposta = await fetch(`${API_URL}/links-salvos`);
+    const links = await resposta.json();
+    
+    const lista = document.querySelector('.empty-message');
+    
+    if (links.length === 0) {
+      lista.innerHTML = 'Nenhum link cadastrado ainda. Adicione o primeiro acima!';
+      return;
+    }
+    
+    lista.innerHTML = '';
+    links.forEach(link => {
+      lista.innerHTML += `
+        <div class="item-link">
+          <strong>${link.titulo}</strong>
+          <a href="${link.url}" target="_blank">${link.url}</a>
+        </div>
+      `;
+    });
+    
+  } catch (erro) {
+    console.log("Erro ao carregar:", erro);
+  }
+}
+
+// ✅ Conectar o botão Salvar
+const botaoSalvar = document.querySelector('button[type="submit"]');
+botaoSalvar.addEventListener('click', async function(e) {
+  e.preventDefault();
+  const descricao = document.querySelector('textarea[name="descricao"]').value;
+  const url = document.querySelector('input[name="url"]').value;
+  await salvarLink(descricao, url);
+  
+  // Limpa os campos depois de salvar
+  document.querySelector('textarea[name="descricao"]').value = '';
+  document.querySelector('input[name="url"]').value = '';
+});
+
+// ✅ Carrega os links quando a página abre
+carregarLinks();
